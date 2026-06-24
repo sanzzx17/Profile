@@ -1,0 +1,815 @@
+eight: 6px;
+            background: #333; border-radius: 50%;
+            top: 4px; left: 11px;
+        }
+        .mouth {
+            position: absolute;
+            width: 8px; height: 5px;
+            border: 2px solid #333; border-top: none;
+            border-radius: 0 0 8px 8px;
+            top: 10px; left: 12px;
+        }
+
+        /* --- ART ANIME PELUK FOTO (KEPALA DI ATAS FRAME) --- */
+        .anime-hug-container {
+            position: relative;
+            width: 140px;
+            height: 145px; /* Ditambah tingginya biar kepalanya pas */
+        }
+        
+        /* Karakter Cowok Anime */
+        .anime-boy {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 4; /* Paling atas biar nongol di depan foto */
+            pointer-events: none;
+        }
+        .boy-head {
+            position: absolute;
+            width: 45px;
+            height: 45px;
+            background: #11071c;
+            border-radius: 50%;
+            top: 0px; /* Berada di atas bingkai foto */
+            left: 47px;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+        }
+        /* Rambut lancip depan */
+        .boy-head::before {
+            content: '';
+            position: absolute;
+            width: 0; height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 18px solid #11071c;
+            top: -5px; left: 14px;
+        }
+
+        /* Bingkai Foto Cewe (Layer Tengah Bawah Kepala) */
+        .photo-frame {
+            position: absolute;
+            width: 85px;
+            height: 105px;
+            background: #fff;
+            border-radius: 8px;
+            bottom: 0;
+            left: 27px;
+            padding: 4px;
+            box-sizing: border-box;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.6), 0 0 12px var(--neon-pink);
+            z-index: 2; /* Di bawah kepala dan tangan */
+            overflow: hidden;
+            border: 1px solid var(--neon-pink);
+        }
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        /* TANGAN KIRI (Meluk dari kiri frame) */
+        .boy-arm-left {
+            position: absolute;
+            width: 35px;
+            height: 20px;
+            background: linear-gradient(to right, #11071c, #2d134d);
+            border-radius: 10px 0 0 10px;
+            bottom: 30px;
+            left: 2px;
+            z-index: 4; /* Sejajar kepala di depan foto */
+            transform: rotate(10deg);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            border-right: none;
+        }
+        .boy-hand-left {
+            position: absolute;
+            width: 12px;
+            height: 16px;
+            background: #ffdbb5;
+            border-radius: 4px 0 0 4px;
+            right: -10px;
+            top: 1px;
+        }
+
+        /* TANGAN KANAN (Meluk dari kanan frame) */
+        .boy-arm-right {
+            position: absolute;
+            width: 35px;
+            height: 20px;
+            background: linear-gradient(to left, #11071c, #2d134d);
+            border-radius: 0 10px 10px 0;
+            bottom: 30px;
+            right: 2px;
+            z-index: 4; /* Sejajar kepala di depan foto */
+            transform: rotate(-10deg);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            border-left: none;
+        }
+        .boy-hand-right {
+            position: absolute;
+            width: 12px;
+            height: 16px;
+            background: #ffdbb5;
+            border-radius: 0 4px 4px 0;
+            left: -10px;
+            top: 1px;
+        }
+
+        /* --- TEKS NEON BERCAHAYA --- */
+        .typewriter-wrapper {
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .typewriter-text {
+            font-size: 17px;
+            color: #fff;
+            font-weight: bold;
+            line-height: 1.6;
+            word-wrap: break-word;
+            border-right: 3px solid var(--neon-cyan);
+            display: inline;
+            padding-right: 4px;
+            text-shadow: 0 0 5px #fff, 
+                         0 0 10px var(--neon-pink), 
+                         0 0 20px var(--neon-pink), 
+                         0 0 35px var(--neon-pink);
+        }
+        
+        .anim-cursor {
+            animation: blink-caret .75s step-end infinite;
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--neon-cyan); }
+        }
+
+        /* --- BACKGROUND EMOJI --- */
+        .emoji-drop {
+            position: absolute;
+            pointer-events: none;
+            animation: fall linear forwards;
+            z-index: 1;
+            user-select: none;
+        }
+
+        @keyframes blink {
+            0%, 9%, 11%, 19%, 21%, 69%, 71%, 100% { transform: scaleY(1); }
+            10%, 20%, 70% { transform: scaleY(0.1); }
+        }
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HALAMAN LOCKSCREEN -->
+<div id="lockScreen">
+    <div class="pin-container">
+        <h3>Private System</h3>
+        <div class="pin-input-wrapper">
+            <input type="password" id="pinInput" maxlength="8" placeholder="••••••••" onkeydown="if(event.key==='Enter') verifyPIN()">
+        </div>
+        <button class="btn-unlock" onclick="verifyPIN()">DECRYPT MESSAGE ✨</button>
+        <!-- TOMBOL CLUE BARU -->
+        <button class="btn-clue" onclick="showClue()">Butuh Clue? 🤔</button>
+    </div>
+</div>
+
+<!-- HALAMAN UTAMA -->
+<div id="mainContent">
+    
+    <div class="mascot-row">
+        <!-- Maskot Beruang -->
+        <div class="bear-container">
+            <div class="ear left"><div class="ear-inner"></div></div>
+            <div class="ear right"><div class="ear-inner"></div></div>
+            <div class="bear">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="blush left"></div>
+                <div class="blush right"></div>
+                <div class="muzzle"><div class="nose"></div><div class="mouth"></div></div>
+            </div>
+        </div>
+        
+        <!-- Maskot Anime Peluk Foto (Kepala di Atas Foto) -->
+        <div class="anime-hug-container">
+            <!-- Karakter Anime Cowok (Z-Index di Atas Bingkai) -->
+            <div class="anime-boy">
+                <div class="boy-head"></div>
+            </div>
+            
+            <!-- Bingkai Foto Cewe -->
+            <div class="photo-frame">
+                <!-- MASUKIN LINK FOTO CEWE LO DI SINI YA SANZ -->
+                <img src="LINK_FOTO_CEWE_LO" alt="❤️">
+            </div>
+
+            <!-- Tangan Kiri -->
+            <div class="boy-arm-left">
+                <div class="boy-hand-left"></div>
+            </div>
+
+            <!-- Tangan Kanan -->
+            <div class="boy-arm-right">
+                <div class="boy-hand-right"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="typewriter-wrapper">
+        <div class="typewriter-text anim-cursor" id="typingEffect"></div>
+    </div>
+</div>
+
+<script>
+    const TARGET_PIN = "16022012";
+    const pesanSatuBaris = "Mikirin kamu itu kayak loop di codingan... ngga pernah ada berhentinya. ❤️✨";
+
+    // Fungsi tampilin clue
+    function showClue() {
+        alert("💡 Clue: Tanggal lahir aku yang lengkap");
+    }
+
+    function verifyPIN() {
+        const input = document.getElementById('pinInput');
+        const lockScreen = document.getElementById('lockScreen');
+        const mainContent = document.getElementById('mainContent');
+
+        if (input.value === TARGET_PIN) {
+            lockScreen.style.opacity = "0";
+            lockScreen.style.transform = "scale(1.1)";
+            
+            setTimeout(() => {
+                lockScreen.style.display = "none";
+                mainContent.style.display = "block";
+                setTimeout(() => {
+                    mainContent.style.opacity = "1";
+                    startTyping();
+                }, 50);
+            }, 600);
+            
+            setInterval(createEmoji, 150);
+        } else {
+            input.classList.add('shake');
+            input.value = "";
+            setTimeout(() => { input.classList.remove('shake'); }, 400);
+        }
+    }
+
+    function startTyping() {
+        const textElement = document.getElementById('typingEffect');
+        let charIndex = 0;
+
+        function type() {
+            if (charIndex < pesanSatuBaris.length) {
+                textElement.textContent += pesanSatuBaris.charAt(charIndex);
+                charIndex++;
+                setTimeout(type, 70);
+            }
+        }
+        type();
+    }
+
+    function createEmoji() {
+        const emojiList = ['❤️', '🌸', '✨', '💕', '🧸', '💫', '🔮'];
+        const emoji = document.createElement('div');
+        emoji.classList.add('emoji-drop');
+        emoji.textContent = emojiList[Math.floor(Math.random() * emojiList.length)];
+        
+        const randomLeft = Math.random() * 100;
+        const randomSize = Math.random() * 18 + 14; 
+        const randomDuration = Math.random() * 2.5 + 2.5; 
+        const randomBlur = Math.random() * 1.5; 
+        
+        emoji.style.left = randomLeft + 'vw';
+        emoji.style.top = '-40px';
+        emoji.style.fontSize = randomSize + 'px';
+        emoji.style.animationDuration = randomDuration + 's';
+        emoji.style.filter = `blur(${randomBlur}px) drop-shadow(0 0 8px rgba(255, 117, 143, 0.4))`;
+        
+        document.body.appendChild(emoji);
+        setTimeout(() => { emoji.remove(); }, randomDuration * 1000);
+    }
+</script>
+
+</body>
+  </html>
+  <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanz Special Note ✨</title>
+    <style>
+        :root {
+            --neon-pink: #ff007f;
+            --neon-cyan: #00f0ff;
+            --bg-dark: #05020a;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        
+        /* --- LAYAR LOCKSCREEN PIN --- */
+        #lockScreen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 1;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .pin-container {
+            background: rgba(15, 5, 25, 0.7);
+            backdrop-filter: blur(15px);
+            padding: 40px 30px;
+            border-radius: 24px;
+            border: 2px solid var(--neon-pink);
+            text-align: center;
+            box-shadow: 0 0 25px rgba(255, 0, 127, 0.4);
+            width: 290px;
+        }
+        .pin-container h3 {
+            margin-top: 0;
+            color: #fff;
+            font-size: 18px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 8px var(--neon-pink);
+        }
+        .pin-input-wrapper {
+            margin: 25px 0 15px 0;
+        }
+        .pin-container input {
+            width: 100%;
+            padding: 14px;
+            background: #11071c;
+            border: 2px solid #3d154d;
+            border-radius: 12px;
+            color: var(--neon-cyan);
+            font-size: 22px;
+            text-align: center;
+            letter-spacing: 6px;
+            box-sizing: border-box;
+            outline: none;
+            font-family: monospace;
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+        
+        .btn-unlock {
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            border: 2px solid var(--neon-pink);
+            border-radius: 12px;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            letter-spacing: 1px;
+            text-shadow: 0 0 5px #fff;
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.2);
+            transition: all 0.3s;
+            margin-bottom: 12px;
+        }
+        .btn-unlock:hover {
+            background: var(--neon-pink);
+            box-shadow: 0 0 20px var(--neon-pink);
+        }
+
+        /* TOMBOL CLUE */
+        .btn-clue {
+            background: transparent;
+            border: none;
+            color: #a393bf;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: underline;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+        .btn-clue:hover {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 5px var(--neon-cyan);
+        }
+        
+        .shake {
+            animation: shake 0.4s ease-in-out;
+            border-color: #ff0000 !important;
+            box-shadow: 0 0 20px #ff0000 !important;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-10px); }
+            40%, 80% { transform: translateX(10px); }
+        }
+
+        /* --- LAYAR KONTEN UTAMA --- */
+        #mainContent {
+            display: none;
+            opacity: 0;
+            text-align: center;
+            width: 95%;
+            max-width: 520px;
+            background: rgba(10, 3, 18, 0.65);
+            backdrop-filter: blur(12px);
+            padding: 35px 20px;
+            border-radius: 28px;
+            border: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 35px rgba(0, 240, 255, 0.3);
+            transition: opacity 1s ease;
+            z-index: 10;
+        }
+
+        /* --- CONTAINER MASKOT (BERUANG & ANIME PELUK FOTO) --- */
+        .mascot-row {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 30px;
+            margin-bottom: 25px;
+        }
+
+        /* BONEKA BERUANG CSS */
+        .bear-container {
+            position: relative;
+            width: 110px;
+            height: 110px;
+        }
+        .bear {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: #dfa47e;
+            border-radius: 50%;
+            bottom: 0; left: 5px;
+            box-shadow: inset -6px -6px 0 rgba(0,0,0,0.1);
+        }
+        .ear {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            background: #dfa47e;
+            border-radius: 50%;
+            top: -4px;
+        }
+        .ear.left { left: -2px; }
+        .ear.right { right: -2px; }
+        .ear-inner {
+            position: absolute;
+            width: 18px; height: 18px;
+            background: #ffb3c1; border-radius: 50%;
+            top: 7px; left: 7px;
+        }
+        .eye {
+            position: absolute;
+            width: 10px; height: 10px;
+            background: #231f20; border-radius: 50%;
+            top: 38px;
+            animation: blink 4s infinite;
+        }
+        .eye.left { left: 26px; }
+        .eye.right { right: 26px; }
+        .blush {
+            position: absolute;
+            width: 16px; height: 8px;
+            background: rgba(255, 117, 143, 0.5);
+            border-radius: 50%; top: 52px;
+        }
+        .blush.left { left: 12px; }
+        .blush.right { right: 12px; }
+        .muzzle {
+            position: absolute;
+            width: 32px; height: 24px;
+            background: #fff; border-radius: 50%;
+            top: 48px; left: 34px;
+        }
+        .nose {
+            position: absolute;
+            width: 10px; height: 6px;
+            background: #333; border-radius: 50%;
+            top: 4px; left: 11px;
+        }
+        .mouth {
+            position: absolute;
+            width: 8px; height: 5px;
+            border: 2px solid #333; border-top: none;
+            border-radius: 0 0 8px 8px;
+            top: 10px; left: 12px;
+        }
+
+        /* --- ART ANIME PELUK FOTO (KEPALA DI ATAS FRAME) --- */
+        .anime-hug-container {
+            position: relative;
+            width: 140px;
+            height: 145px; /* Ditambah tingginya biar kepalanya pas */
+        }
+        
+        /* Karakter Cowok Anime */
+        .anime-boy {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 4; /* Paling atas biar nongol di depan foto */
+            pointer-events: none;
+        }
+        .boy-head {
+            position: absolute;
+            width: 45px;
+            height: 45px;
+            background: #11071c;
+            border-radius: 50%;
+            top: 0px; /* Berada di atas bingkai foto */
+            left: 47px;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+        }
+        /* Rambut lancip depan */
+        .boy-head::before {
+            content: '';
+            position: absolute;
+            width: 0; height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 18px solid #11071c;
+            top: -5px; left: 14px;
+        }
+
+        /* Bingkai Foto Cewe (Layer Tengah Bawah Kepala) */
+        .photo-frame {
+            position: absolute;
+            width: 85px;
+            height: 105px;
+            background: #fff;
+            border-radius: 8px;
+            bottom: 0;
+            left: 27px;
+            padding: 4px;
+            box-sizing: border-box;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.6), 0 0 12px var(--neon-pink);
+            z-index: 2; /* Di bawah kepala dan tangan */
+            overflow: hidden;
+            border: 1px solid var(--neon-pink);
+        }
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        /* TANGAN KIRI (Meluk dari kiri frame) */
+        .boy-arm-left {
+            position: absolute;
+            width: 35px;
+            height: 20px;
+            background: linear-gradient(to right, #11071c, #2d134d);
+            border-radius: 10px 0 0 10px;
+            bottom: 30px;
+            left: 2px;
+            z-index: 4; /* Sejajar kepala di depan foto */
+            transform: rotate(10deg);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            border-right: none;
+        }
+        .boy-hand-left {
+            position: absolute;
+            width: 12px;
+            height: 16px;
+            background: #ffdbb5;
+            border-radius: 4px 0 0 4px;
+            right: -10px;
+            top: 1px;
+        }
+
+        /* TANGAN KANAN (Meluk dari kanan frame) */
+        .boy-arm-right {
+            position: absolute;
+            width: 35px;
+            height: 20px;
+            background: linear-gradient(to left, #11071c, #2d134d);
+            border-radius: 0 10px 10px 0;
+            bottom: 30px;
+            right: 2px;
+            z-index: 4; /* Sejajar kepala di depan foto */
+            transform: rotate(-10deg);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            border-left: none;
+        }
+        .boy-hand-right {
+            position: absolute;
+            width: 12px;
+            height: 16px;
+            background: #ffdbb5;
+            border-radius: 0 4px 4px 0;
+            left: -10px;
+            top: 1px;
+        }
+
+        /* --- TEKS NEON BERCAHAYA --- */
+        .typewriter-wrapper {
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .typewriter-text {
+            font-size: 17px;
+            color: #fff;
+            font-weight: bold;
+            line-height: 1.6;
+            word-wrap: break-word;
+            border-right: 3px solid var(--neon-cyan);
+            display: inline;
+            padding-right: 4px;
+            text-shadow: 0 0 5px #fff, 
+                         0 0 10px var(--neon-pink), 
+                         0 0 20px var(--neon-pink), 
+                         0 0 35px var(--neon-pink);
+        }
+        
+        .anim-cursor {
+            animation: blink-caret .75s step-end infinite;
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--neon-cyan); }
+        }
+
+        /* --- BACKGROUND EMOJI --- */
+        .emoji-drop {
+            position: absolute;
+            pointer-events: none;
+            animation: fall linear forwards;
+            z-index: 1;
+            user-select: none;
+        }
+
+        @keyframes blink {
+            0%, 9%, 11%, 19%, 21%, 69%, 71%, 100% { transform: scaleY(1); }
+            10%, 20%, 70% { transform: scaleY(0.1); }
+        }
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HALAMAN LOCKSCREEN -->
+<div id="lockScreen">
+    <div class="pin-container">
+        <h3>Private System Text</h3>
+        <div class="pin-input-wrapper">
+            <input type="password" id="pinInput" maxlength="8" placeholder="••••••••" onkeydown="if(event.key==='Enter') verifyPIN()">
+        </div>
+        <button class="btn-unlock" onclick="verifyPIN()"> MASUK </button>
+        <!-- TOMBOL CLUE BARU -->
+        <button class="btn-clue" onclick="showClue()">Butuh Clue? 🤔</button>
+    </div>
+</div>
+
+<!-- HALAMAN UTAMA -->
+<div id="mainContent">
+    
+    <div class="mascot-row">
+        <!-- Maskot Beruang -->
+        <div class="bear-container">
+            <div class="ear left"><div class="ear-inner"></div></div>
+            <div class="ear right"><div class="ear-inner"></div></div>
+            <div class="bear">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="blush left"></div>
+                <div class="blush right"></div>
+                <div class="muzzle"><div class="nose"></div><div class="mouth"></div></div>
+            </div>
+        </div>
+        
+        <!-- Maskot Anime Peluk Foto (Kepala di Atas Foto) -->
+        <div class="anime-hug-container">
+            <!-- Karakter Anime Cowok (Z-Index di Atas Bingkai) -->
+            <div class="anime-boy">
+                <div class="boy-head"></div>
+            </div>
+            
+            <!-- Bingkai Foto Cewe -->
+            <div class="photo-frame">
+                <!-- MASUKIN LINK FOTO CEWE LO DI SINI YA SANZ -->
+                <img src="https://ik.imagekit.io/9gnybzx1x/IMG_20260624_120725.jpg" alt="❤️">
+            </div>
+
+            <!-- Tangan Kiri -->
+            <div class="boy-arm-left">
+                <div class="boy-hand-left"></div>
+            </div>
+
+            <!-- Tangan Kanan -->
+            <div class="boy-arm-right">
+                <div class="boy-hand-right"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="typewriter-wrapper">
+        <div class="typewriter-text anim-cursor" id="typingEffect"></div>
+    </div>
+</div>
+
+<script>
+    const TARGET_PIN = "16022012";
+    const pesanSatuBaris = "Gue kangen sama Lo😔, gimana cara Biar ga sekangen ini? Gue udah gila ketawa ketawa/senyum² sendiri ngingat Lo🫦";
+
+    // Fungsi tampilin clue
+    function showClue() {
+        alert("💡 Clue: Tanggal lahir aku yang lengkap");
+    }
+
+    function verifyPIN() {
+        const input = document.getElementById('pinInput');
+        const lockScreen = document.getElementById('lockScreen');
+        const mainContent = document.getElementById('mainContent');
+
+        if (input.value === TARGET_PIN) {
+            lockScreen.style.opacity = "0";
+            lockScreen.style.transform = "scale(1.1)";
+            
+            setTimeout(() => {
+                lockScreen.style.display = "none";
+                mainContent.style.display = "block";
+                setTimeout(() => {
+                    mainContent.style.opacity = "1";
+                    startTyping();
+                }, 50);
+            }, 600);
+            
+            setInterval(createEmoji, 150);
+        } else {
+            input.classList.add('shake');
+            input.value = "";
+            setTimeout(() => { input.classList.remove('shake'); }, 400);
+        }
+    }
+
+    function startTyping() {
+        const textElement = document.getElementById('typingEffect');
+        let charIndex = 0;
+
+        function type() {
+            if (charIndex < pesanSatuBaris.length) {
+                textElement.textContent += pesanSatuBaris.charAt(charIndex);
+                charIndex++;
+                setTimeout(type, 70);
+            }
+        }
+        type();
+    }
+
+    function createEmoji() {
+        const emojiList = ['❤️', '🌸', '✨', '💕', '🧸', '💫', '🔮'];
+        const emoji = document.createElement('div');
+        emoji.classList.add('emoji-drop');
+        emoji.textContent = emojiList[Math.floor(Math.random() * emojiList.length)];
+        
+        const randomLeft = Math.random() * 100;
+        const randomSize = Math.random() * 18 + 14; 
+        const randomDuration = Math.random() * 2.5 + 2.5; 
+        const randomBlur = Math.random() * 1.5; 
+        
+        emoji.style.left = randomLeft + 'vw';
+        emoji.style.top = '-40px';
+        emoji.style.fontSize = randomSize + 'px';
+        emoji.style.animationDuration = randomDuration + 's';
+        emoji.style.filter = `blur(${randomBlur}px) drop-shadow(0 0 8px rgba(255, 117, 143, 0.4))`;
+        
+        document.body.appendChild(emoji);
+        setTimeout(() => { emoji.remove(); }, randomDuration * 1000);
+    }
+</script>
+
+</body>
+</html>
